@@ -55,9 +55,13 @@ public:
 
     bool pre_run() override
     {
+        // Do not consume input edges on cycles that skip transition checks.
+        if (!lowcmd->trylock()) {
+            return false;
+        }
         lowstate->update();
         if(keyboard) keyboard->update();
-        return lowcmd->trylock();
+        return true;
     }
 
     void post_run()

@@ -126,6 +126,8 @@ int main(int argc, char** argv)
 
         std::cout << "Press [L2 + Up] to enter FixStand mode.\n";
         std::cout << "Then press [R1 + X] for BlindWalk or [R1 + Y] for DepthWalk.\n";
+        std::cout << "From BlindWalk, hold L1 and press X to return to FixStand.\n";
+        std::cout << "From DepthWalk, hold L1 and press Y to return to FixStand.\n";
 
         while (!stop_requested) {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
